@@ -1,0 +1,49 @@
+tasks = []
+
+def show_menu():
+    print("\n--- Todo List ---")
+    print("1. Show tasks")
+    print("2. Add task")
+    print("3. Remove task")
+    print("4. Exit")
+
+def show_tasks():
+    if not tasks:
+        print("No tasks found.")
+    else:
+        print("\nYour tasks:")
+        for i, task in enumerate(tasks, start=1):
+            print(f"{i}. {task}")
+
+def add_task():
+    task = input("Enter a new task: ")
+    tasks.append(task)
+    print("Task added successfully.")
+
+def remove_task():
+    show_tasks()
+    if tasks:
+        try:
+            task_number = int(input("Enter task number to remove: "))
+            if 1 <= task_number <= len(tasks):
+                removed = tasks.pop(task_number - 1)
+                print(f"Removed: {removed}")
+            else:
+                print("Invalid task number.")
+        except ValueError:
+            print("Please enter a valid number.")
+
+def main():
+    while True:
+        show_menu()
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            show_tasks()
+        elif choice == "2":
+            add_task()
+        elif choice == "3":
+            remove_task()
+
+if __name__ == "__main__":
+    main()
